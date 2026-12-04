@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acobamba Creativa y Turística</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --crema: #F5EFE6;
+      --crema-claro: #FAF7F2;
+      --verde: #2C4A3E;
+      --verde-oscuro: #1D332A;
+      --verde-suave: #E3ECE8;
+      --terracota: #C86D51;
+      --terracota-hover: #B35A3E;
+      --texto: #2B2B2B;
+      --texto-suave: #5A5A5A;
+      --blanco: #FFFFFF;
+      --sombra: 0 10px 30px rgba(44, 74, 62, 0.08);
+      --sombra-hover: 0 20px 45px rgba(44, 74, 62, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--crema-claro);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    header {
+      background-color: rgba(245, 239, 230, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(44, 74, 62, 0.1);
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--verde);
+      color: var(--crema);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    nav { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--verde);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--terracota); }
+    .mode-toggle {
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--verde);
+      border-radius: 999px;
+      background: var(--verde);
+      color: var(--blanco);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-toggle:hover { background: var(--verde-oscuro); }
+    .admin-panel {
+      padding: 2rem 5%;
+      background: var(--verde-suave);
+      border-bottom: 1px solid rgba(44, 74, 62, 0.15);
+    }
+    .admin-panel[hidden] { display: none; }
+    .admin-panel-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(1.2rem, 3vw, 2rem);
+      background: var(--blanco);
+      border-radius: 22px;
+      box-shadow: var(--sombra);
+    }
+    .admin-notice { color: var(--texto-suave); margin: 0.5rem 0 1.5rem; }
+    .admin-editors { display: grid; gap: 1.2rem; }
+    .admin-fieldset {
+      min-width: 0;
+      padding: 1.2rem;
+      border: 1px solid rgba(44, 74, 62, 0.18);
+      border-radius: 16px;
+    }
+    .admin-fieldset legend { padding: 0 0.4rem; color: var(--verde); font-weight: 700; }
+    .admin-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; }
+    .admin-field { display: grid; gap: 0.35rem; color: var(--texto-suave); font-size: 0.9rem; font-weight: 600; }
+    .admin-field.wide { grid-column: 1 / -1; }
+    .admin-field input, .admin-field textarea {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid rgba(44, 74, 62, 0.25);
+      border-radius: 10px;
+      font: inherit;
+      color: var(--texto);
+    }
+    .admin-field textarea { min-height: 90px; resize: vertical; }
+    .admin-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .admin-status { color: var(--verde); font-weight: 600; }
+    .admin-status.error { color: #A12B20; }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.75rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    .btn-terracota { background: var(--terracota); color: var(--blanco); }
+    .btn-terracota:hover { background: var(--terracota-hover); }
+    .btn-verde { background: var(--verde); color: var(--blanco); }
+    .btn-verde:hover { background: var(--verde-oscuro); }
+
+    /* HERO VISUAL CON TU IMAGEN */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      background: linear-gradient(rgba(20, 35, 28, 0.45), rgba(20, 35, 28, 0.65)), url('img/portada.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 4rem 5%;
+      color: var(--blanco);
+      animation: heroZoom 20s infinite alternate;
+    }
+    @keyframes heroZoom {
+      0% { background-size: 100% auto; }
+      100% { background-size: 110% auto; }
+    }
+    .hero-content { max-width: 750px; }
+    .badge-hero {
+      display: inline-block;
+      background: rgba(200, 109, 81, 0.95);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .hero h1 span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+      color: #F8DFC2;
+      display: block;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+      color: #F3EFEA;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* SECCIONES */
+    section { padding: 5rem 5%; }
+    .section-header { max-width: 700px; margin-bottom: 3rem; }
+    .eyebrow {
+      color: var(--terracota);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--verde);
+      margin-bottom: 0.8rem;
+    }
+
+    .feature-showcase {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .feature-copy {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(44, 74, 62, 0.08);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--sombra);
+    }
+    .feature-copy p {
+      color: var(--texto-suave);
+      margin-bottom: 1.2rem;
+    }
+    .feature-stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .feature-stat {
+      flex: 1 1 140px;
+      padding: 1rem;
+      background: var(--verde-suave);
+      border-radius: 18px;
+      color: var(--verde);
+      font-weight: 700;
+    }
+    .feature-stat small {
+      display: block;
+      color: var(--texto-suave);
+      font-weight: 600;
+      margin-top: 0.35rem;
+    }
+    .feature-media {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--sombra-hover);
+      min-height: 420px;
+    }
+    .feature-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .feature-label {
+      position: absolute;
+      left: 1.2rem;
+      bottom: 1.2rem;
+      background: rgba(19, 32, 27, 0.8);
+      color: var(--blanco);
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* TARJETAS TURÍSTICAS */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: var(--blanco);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      border: 2px solid transparent;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--sombra-hover);
+      border-color: var(--terracota);
+      background-color: var(--crema);
+    }
+    .card-img-wrap {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.1); }
+    .card-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(44, 74, 62, 0.9);
+      color: var(--crema);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .card-body { padding: 1.6rem; flex: 1; display: flex; flex-direction: column; }
+    .card-body h3 { color: var(--verde); font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .card-body p { color: var(--texto-suave); font-size: 0.95rem; margin-bottom: 1.2rem; flex: 1; }
+    .dance-book {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      padding: 0.45rem 0.45rem 0.35rem 0.65rem;
+      background: #8a4d35;
+      border: 7px solid #6f3d2c;
+      border-radius: 8px 18px 18px 8px;
+      box-shadow: 8px 12px 24px rgba(44, 74, 62, 0.18);
+      perspective: 900px;
+    }
+    .dance-pages {
+      position: relative;
+      height: 190px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      list-style: none;
+      background: #fffaf1;
+      border: 1px solid #d3c5a6;
+      border-left: 5px double #c8ad79;
+      border-radius: 4px 12px 12px 4px;
+    }
+    .dance-pages li {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: 115px auto auto;
+      background: #fffaf1;
+      opacity: 0;
+      transform: translateX(35%) rotateY(-12deg);
+      transform-origin: left center;
+      transition: transform 0.45s ease, opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .dance-pages li.active {
+      opacity: 1;
+      transform: translateX(0) rotateY(0);
+      pointer-events: auto;
+    }
+    .dance-pages li.previous {
+      opacity: 0;
+      transform: translateX(-35%) rotateY(12deg);
+    }
+    .dance-pages img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-bottom: 1px solid #e7dbc2;
+    }
+    .dance-pages span {
+      display: grid;
+      place-items: center;
+      padding: 0.2rem 0.45rem 0.1rem;
+      color: var(--verde);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .dance-pages small {
+      padding: 0 0.55rem 0.35rem;
+      color: var(--texto-suave);
+      font-size: 0.68rem;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .dance-book-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+    .dance-book-controls button {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #f4dfbc;
+      color: var(--verde);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dance-book-controls button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .dance-page-count {
+      color: #fff3d9;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .card-meta {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--terracota);
+      background: var(--verde-suave);
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .talent-card, .dance-card, .info-card { cursor: pointer; }
+    .talent-card:focus-visible, .dance-card:focus-visible, .info-card:focus-visible {
+      outline: 3px solid var(--terracota);
+      outline-offset: 4px;
+    }
+    .card-open {
+      align-self: flex-start;
+      margin-top: 0.2rem;
+      border: 0;
+      background: transparent;
+      color: var(--terracota);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .talent-modal {
+      width: min(92vw, 760px);
+      max-height: 88vh;
+      padding: 0;
+      border: 0;
+      border-radius: 22px;
+      background: var(--crema-claro);
+      color: var(--texto);
+      box-shadow: 0 24px 70px rgba(20, 35, 28, 0.35);
+    }
+    .talent-modal::backdrop {
+      background: rgba(20, 35, 28, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .talent-modal.dance-modal {
+      width: min(92vw, 520px);
+    }
+    .dance-modal .dance-book {
+      max-width: 390px;
+    }
+    .talent-modal-inner {
+      position: relative;
+      padding: clamp(1.2rem, 4vw, 2rem);
+    }
+    .talent-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--verde);
+      color: var(--blanco);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .talent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+    .talent-item {
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--blanco);
+      box-shadow: var(--sombra);
+    }
+    .talent-item img {
+      display: block;
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .talent-item h3 {
+      padding: 0.8rem 1rem 0.25rem;
+      color: var(--verde);
+      font-size: 1.05rem;
+    }
+    .talent-item p {
+      padding: 0 1rem 0.9rem;
+      color: var(--texto-suave);
+      font-size: 0.88rem;
+    }
+    .talent-product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    .talent-product {
+      overflow: hidden;
+      border: 1px solid rgba(44, 74, 62, 0.12);
+      border-radius: 14px;
+      background: var(--blanco);
+      box-shadow: 0 6px 16px rgba(44, 74, 62, 0.08);
+    }
+    .talent-product img {
+      display: block;
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+    }
+    .talent-product h3 {
+      padding: 0.65rem 0.75rem 0.15rem;
+      color: var(--verde);
+      font-size: 0.95rem;
+    }
+    .talent-product p {
+      padding: 0 0.75rem 0.7rem;
+      color: var(--texto-suave);
+      font-size: 0.78rem;
+    }
+    .talent-subtitle {
+      margin-top: 1.4rem;
+      color: var(--terracota);
+      font-size: 1.1rem;
+    }
+    @media (max-width: 560px) {
+      .talent-grid { grid-template-columns: 1fr; }
+      .talent-item img { height: 130px; }
+      .talent-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .talent-grid { grid-template-columns: 1fr; }
+      .talent-item img { height: 130px; }
+    }
+    .budget-panel {
+      margin-top: 3rem;
+      padding: clamp(1.4rem, 4vw, 2.5rem);
+      border-radius: 28px;
+      background: var(--verde);
+      color: var(--crema);
+    }
+    .budget-panel .eyebrow { color: #F2B69F; }
+    .budget-panel h2 { color: var(--blanco); }
+    .budget-intro { max-width: 680px; color: rgba(255, 255, 255, 0.82); margin-bottom: 1.5rem; }
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+    .budget-item {
+      padding: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .budget-item span { display: block; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; }
+    .budget-item strong { display: block; margin-top: 0.25rem; color: var(--blanco); font-size: 1.35rem; }
+    .budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      background: var(--crema);
+      color: var(--verde);
+      font-weight: 700;
+    }
+    .budget-total strong { font-size: 1.6rem; }
+    .budget-reservation {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.2rem;
+    }
+    .budget-reservation .btn {
+      min-width: 230px;
+    }
+
+    /* EXPERIENCIAS */
+    .exp-section { background-color: var(--crema); }
+
+    @media (max-width: 768px) {
+      .feature-showcase {
+        grid-template-columns: 1fr;
+      }
+      .feature-media {
+        min-height: 300px;
+      }
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--verde-oscuro);
+      color: var(--crema);
+      text-align: center;
+      padding: 3rem 5%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">A</div>
+      Acobamba Turística
+    </a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#destinos">Lugares Turísticos</a>
+      <a href="#experiencias">Cultura y Arte</a>
+      <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false">Entrar como administrador</button>
+    </nav>
+  </header>
+
+  <section class="admin-panel" id="admin-panel" aria-labelledby="admin-title" hidden>
+    <div class="admin-panel-inner" id="admin-login">
+      <span class="eyebrow">Acceso restringido</span>
+      <h2>Entrar al modo administrador</h2>
+      <p class="admin-notice">Ingresa la contraseña para editar los destinos y el presupuesto.</p>
+      <form id="admin-login-form">
+        <label class="admin-field">Contraseña
+          <input id="admin-password" type="password" required autocomplete="current-password">
+        </label>
+        <div class="admin-actions">
+          <button class="btn btn-verde" type="submit">Ingresar</button>
+          <p class="admin-status" id="login-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+    <div class="admin-panel-inner" id="admin-editor" hidden>
+      <span class="eyebrow">Modo administrador</span>
+      <h2 id="admin-title">Editar destinos y presupuesto</h2>
+      <p class="admin-notice">Los cambios se guardan solo en este navegador. La contraseña de esta versión de demostración no protege un sitio publicado.</p>
+      <form id="admin-form">
+        <div class="admin-editors" id="admin-editors"></div>
+        <div class="admin-actions">
+          <button class="btn btn-verde" type="submit">Guardar cambios</button>
+          <button class="btn btn-terracota" id="admin-reset" type="button">Restaurar valores iniciales</button>
+          <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <dialog class="talent-modal dance-modal" id="dance-modal" aria-labelledby="dance-modal-title">
+    <div class="talent-modal-inner">
+      <button type="button" class="talent-modal-close" aria-label="Cerrar">×</button>
+      <span class="eyebrow">Festividades de Acobamba</span>
+      <h2 id="dance-modal-title">Semana Turística y Danzas</h2>
+      <p>Pasa las páginas para conocer las celebraciones tradicionales de la provincia.</p>
+      <div class="dance-book" aria-label="Libro de danzas y festividades de Acobamba">
+        <ul class="dance-pages">
+          <li class="active">
+            <img src="img/carnaval-acobamba.jpg" alt="Danzantes celebrando el Carnaval de Acobamba" loading="lazy" onerror="this.src='img/experiencia2.jpg'">
+            <span>Carnaval</span>
+            <small>Música, comparsas y juegos tradicionales.</small>
+          </li>
+          <li>
+            <img src="img/santiago-acobamba.jpg" alt="Danza de Santiago en Acobamba" loading="lazy" onerror="this.src='img/experiencia2.jpg'">
+            <span>Santiago</span>
+            <small>Danza y música en honor a Santiago Apóstol.</small>
+          </li>
+          <li>
+            <img src="img/corpus christi.jpg" alt="Andas decoradas durante el Corpus Christi en Acobamba" loading="lazy" onerror="this.src='img/experiencia2.jpg'">
+            <span>Corpus Christi</span>
+            <small>Procesiones y andas adornadas celebran la festividad religiosa.</small>
+          </li>
+          <li>
+            <img src="img/compradres.jpg" alt="Músicos durante la celebración de Compadres en Acobamba" loading="lazy" onerror="this.src='img/experiencia2.jpg'">
+            <span>Compadres</span>
+            <small>Encuentro de carnaval con música, baile y convivencia.</small>
+          </li>
+          <li>
+            <img src="img/tiyarikuy-acobamba.jpg" alt="Celebración del Tiyarikuy en Acobamba" loading="lazy" onerror="this.src='img/experiencia2.jpg'">
+            <span>Tiyarikuy</span>
+            <small>Fiesta de fe y devoción al Niño Jesús.</small>
+          </li>
+          <li>
+            <img src="img/navidad-acobamba.jpg" alt="Concurso de caporales durante la Navidad en Acobamba" loading="lazy" onerror="this.src='img/experiencia2.jpg'">
+            <span>Navidad</span>
+            <small>Celebración navideña con danzas y concurso de caporales.</small>
+          </li>
+          <li>
+            <img src="img/todos los santos .jpg" alt="Músicos durante Todos los Santos en Acobamba" loading="lazy" onerror="this.src='img/experiencia2.jpg'">
+            <span>Todos los Santos</span>
+            <small>Familias recuerdan a sus difuntos con música y visitas al cementerio.</small>
+          </li>
+        </ul>
+        <div class="dance-book-controls">
+          <button type="button" class="dance-prev" aria-label="Página anterior">‹</button>
+          <span class="dance-page-count" aria-live="polite">1 / 7</span>
+          <button type="button" class="dance-next" aria-label="Página siguiente">›</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- HERO CON IMAGEN SOLICITADA -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="badge-hero">Capital de la Fe y Tradición</span>
+      <h1>Descubre la Magia de <span>Acobamba</span></h1>
+      <p>Explora paisajes milenarios, impresionantes tumbas incas, miradores celestiales y la riqueza cultural viva de Huancavelica.</p>
+      <div class="hero-buttons">
+        <a href="#destinos" class="btn btn-terracota">Ver Lugares Turísticos</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DESTACA LAS IMÁGENES DISPONIBLES -->
+  <section id="destinos">
+    <div class="section-header">
+      <span class="eyebrow">Patrimonio e Historia</span>
+      <h2>Principales Destinos Turísticos</h2>
+      <p>Conoce los destinos imperdibles de nuestra tierra, su altitud exacta sobre el nivel del mar y lo que puedes descubrir en cada visita.</p>
+    </div>
+
+    <div class="feature-showcase">
+      <div class="feature-copy">
+        <span class="eyebrow">Experiencia inmersiva</span>
+        <h2>Un paisaje que se siente en cada paso</h2>
+        <p>Acobamba guarda tesoros naturales y culturales que se viven mejor cuando se descubre a pie: caminos de piedra, paisajes de altura y escenarios de fe y tradición que hacen de cada visita una experiencia inolvidable.</p>
+        <div class="feature-stat-row">
+        <div class="feature-stat"><span data-feature-altitude="0">3,450 m</span> <small>Altitud en Allpas</small></div>
+          <div class="feature-stat"><span data-feature-altitude="2">3,720 m</span> <small>Mirador Qaparina</small></div>
+          <div class="feature-stat">+1,000 años <small>de historia viva</small></div>
+        </div>
+      </div>
+      <div class="feature-media">
+        <img src="img/turismo1.jpg" alt="Paisaje panorámico de Acobamba">
+        <span class="feature-label">Acobamba en altura</span>
+      </div>
+    </div>
+
+    <div class="grid-cards" style="margin-top: 2rem;">
+      <!-- Destino 1: Tumbas Preincas de Allpas -->
+      <div class="card">
+        <div class="card-img-wrap">
+        <img src="img/turismo2.jpg" alt="Tumbas Preincas de Allpas" loading="lazy">
+          <span class="card-badge">Arqueología</span>
+        </div>
+        <div class="card-body" data-place="0">
+          <span class="card-meta" data-place-altitude></span>
+          <span class="card-meta" data-place-time></span>
+          <h3 data-place-name></h3>
+          <p data-place-description></p>
+        </div>
+      </div>
+
+      <!-- Destino 2: Killamachay -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="img/turismo3.jpg" alt="Killamachay" loading="lazy">
+          <span class="card-badge">Sitio Sagrado</span>
+        </div>
+        <div class="card-body" data-place="1">
+          <span class="card-meta" data-place-altitude></span>
+          <span class="card-meta" data-place-time></span>
+          <h3 data-place-name></h3>
+          <p data-place-description></p>
+        </div>
+      </div>
+
+      <!-- Destino 3: Mirador Turístico de Qaparina -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="img/turismo4.jpg" alt="Mirador Turístico de Qaparina" loading="lazy">
+          <span class="card-badge">Mirador Natural</span>
+        </div>
+        <div class="card-body" data-place="2">
+          <span class="card-meta" data-place-altitude></span>
+          <span class="card-meta" data-place-time></span>
+          <h3 data-place-name></h3>
+          <p data-place-description></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="budget-panel">
+      <span class="eyebrow">Organiza tu visita</span>
+      <h2>Presupuesto referencial por persona</h2>
+      <p class="budget-intro">Estimado para un día de recorrido por Allpas, Killamachay y Qaparina. Los montos son orientativos, pueden variar según temporada y proveedores; el servicio de guía considera un recorrido compartido.</p>
+      <div class="budget-grid">
+        <div class="budget-item"><span>Guía turístico</span><strong data-budget-index="0">S/ 40</strong></div>
+        <div class="budget-item"><span>Hospedaje sencillo (1 noche)</span><strong data-budget-index="1">S/ 55</strong></div>
+        <div class="budget-item"><span>Movilidad local</span><strong data-budget-index="2">S/ 30</strong></div>
+        <div class="budget-item"><span>Restaurantes y comidas del día</span><strong data-budget-index="3">S/ 45</strong></div>
+        <div class="budget-item"><span>Kit básico para el recorrido</span><strong data-budget-index="4">S/ 10</strong></div>
+        <div class="budget-item"><span>Entradas y gastos pequeños</span><strong data-budget-index="5">S/ 10</strong></div>
+      </div>
+      <div class="budget-total">
+        <span>Total estimado por persona / día</span>
+        <strong id="budget-total">S/ 190</strong>
+      </div>
+      <div class="budget-reservation">
+        <a class="btn btn-terracota" href="reserva.html">Reservar visita</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN EXPERIENCIAS CULTURALES -->
+  <section id="experiencias" class="exp-section">
+    <div class="section-header">
+      <span class="eyebrow">Cultura Viva</span>
+      <h2>Arte, Tradición y Paisajes</h2>
+      <p>Organizamos la información local de forma útil para visitantes y productores: descubre el arte, las festividades, el patrimonio hidráulico y las oportunidades de emprendimiento de Acobamba.</p>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card info-card" role="button" tabindex="0" data-open-murals aria-haspopup="dialog" aria-controls="murals-modal">
+        <div class="card-img-wrap">
+          <img src="img/experiencia1.jpg" alt="Mural Artístico Acobamba" loading="lazy">
+          <span class="card-badge">Arte Urbano</span>
+        </div>
+        <div class="card-body">
+          <h3>Murales y Escenarios Culturales</h3>
+          <p>Pinturas y murales arquitectónicos que narran la historia, danzas y costumbres tradicionales de la provincia de Acobamba.</p>
+          <button type="button" class="card-open" data-open-murals>Conocer los escenarios →</button>
+        </div>
+      </div>
+
+      <div class="card dance-card" role="button" tabindex="0" data-open-dances aria-haspopup="dialog" aria-controls="dance-modal">
+        <div class="card-img-wrap">
+          <img src="img/experiencia2.jpg" alt="Semana Turística Acobamba" loading="lazy">
+          <span class="card-badge">Festividades</span>
+        </div>
+        <div class="card-body">
+          <h3>Semana Turística y Danzas</h3>
+          <p>Tradición y fervor religioso expresado en los ritmos, vestimentas coloridas y danzas de las festividades de Acobamba, Huancavelica.</p>
+          <button type="button" class="card-open" data-open-dances>Ver danzas y festividades →</button>
+        </div>
+      </div>
+
+      <div class="card info-card" role="button" tabindex="0" data-open-hydraulic aria-haspopup="dialog" aria-controls="hydraulic-modal">
+        <div class="card-img-wrap">
+          <img src="img/experiencia3.jpg" alt="Paisajes y Restos Ancestrales" loading="lazy">
+          <span class="card-badge">Naturaleza</span>
+        </div>
+        <div class="card-body">
+          <h3>Arquitectura Hidráulica Ancestral</h3>
+          <p>Canales de piedra tradicionales y fuentes de agua que reflejan la armónica conexión entre el ingenio andino y el entorno natural.</p>
+          <button type="button" class="card-open" data-open-hydraulic>Explorar el patrimonio →</button>
+        </div>
+      </div>
+
+      <div class="card talent-card" role="button" tabindex="0" data-open-talent aria-haspopup="dialog" aria-controls="talent-modal">
+        <div class="card-img-wrap">
+          <img src="img/experiencia1.jpg" alt="Artesanías y emprendimientos de Acobamba" loading="lazy">
+          <span class="card-badge">Emprendimientos</span>
+        </div>
+        <div class="card-body">
+          <h3>Talento local</h3>
+          <p>Artesanías, emprendimientos, panes y postres elaborados por la comunidad.</p>
+          <button type="button" class="card-open" data-open-talent>Explorar más →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="talent-modal" id="murals-modal" aria-labelledby="murals-modal-title">
+    <div class="talent-modal-inner">
+      <button type="button" class="talent-modal-close" aria-label="Cerrar">×</button>
+      <span class="eyebrow">Arte Urbano</span>
+      <h2 id="murals-modal-title">Murales y Escenarios Culturales</h2>
+      <p>Descubre espacios que muestran la memoria histórica, las danzas, las costumbres y la creatividad de Acobamba.</p>
+      <div class="talent-grid">
+        <article class="talent-item">
+          <img src="img/experiencia1.jpg" alt="Murales de Acobamba" loading="lazy">
+          <h3>Murales artísticos</h3>
+          <p>Relatos pintados sobre espacios públicos que representan personajes, paisajes y tradiciones provinciales.</p>
+        </article>
+        <article class="talent-item">
+          <img src="img/experiencia2.jpg" alt="Escenario cultural de Acobamba" loading="lazy">
+          <h3>Escenarios culturales</h3>
+          <p>Plazas y espacios de encuentro donde se presentan danzas, música y actividades comunitarias.</p>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="talent-modal" id="hydraulic-modal" aria-labelledby="hydraulic-modal-title">
+    <div class="talent-modal-inner">
+      <button type="button" class="talent-modal-close" aria-label="Cerrar">×</button>
+      <span class="eyebrow">Patrimonio Ancestral</span>
+      <h2 id="hydraulic-modal-title">Arquitectura Hidráulica Ancestral</h2>
+      <p>Conoce sistemas de agua que muestran el conocimiento técnico y el vínculo ancestral con el entorno natural.</p>
+      <div class="talent-grid">
+        <article class="talent-item">
+          <img src="img/experiencia3.jpg" alt="Andenes y canales de piedra" loading="lazy">
+          <h3>Canales de piedra</h3>
+          <p>Construcciones que conducen el agua para aprovechar los recursos naturales y apoyar las labores agrícolas.</p>
+        </article>
+        <article class="talent-item">
+          <img src="img/turismo4.jpg" alt="Fuentes y agua ancestral" loading="lazy">
+          <h3>Fuentes y manantiales</h3>
+          <p>Espacios de reserva y distribución del agua asociados a rutas naturales y tradiciones de la comunidad.</p>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="talent-modal" id="talent-modal" aria-labelledby="talent-modal-title">
+    <div class="talent-modal-inner">
+      <button type="button" class="talent-modal-close" aria-label="Cerrar">×</button>
+      <span class="eyebrow">Talento local</span>
+      <h2 id="talent-modal-title">Productos y emprendimientos de Acobamba</h2>
+      <p>Explora los trabajos artesanales y los alimentos elaborados por productores y emprendedores de la comunidad.</p>
+
+      <h3 class="talent-subtitle">Artesanías y emprendimientos</h3>
+      <div class="talent-product-grid">
+        <article class="talent-product">
+          <img src="img/artesanias-textiles.jpg" alt="Artesanía textil de Acobamba" loading="lazy" onerror="this.src='img/experiencia1.jpg'">
+          <h3>Textiles tradicionales</h3>
+          <p>Tejidos, accesorios y piezas elaboradas con diseños locales.</p>
+        </article>
+        <article class="talent-product">
+          <img src="img/artesanias-ceramica.jpg" alt="Cerámica artesanal de Acobamba" loading="lazy" onerror="this.src='img/experiencia1.jpg'">
+          <h3>Cerámica artesanal</h3>
+          <p>Recipientes y decoraciones hechas a mano por artesanos locales.</p>
+        </article>
+        <article class="talent-product">
+          <img src="img/emprendimiento-local.jpg" alt="Emprendimiento local de Acobamba" loading="lazy" onerror="this.src='img/experiencia2.jpg'">
+          <h3>Emprendimientos locales</h3>
+          <p>Productos y servicios que impulsan a familias y asociaciones de Acobamba.</p>
+        </article>
+      </div>
+
+      <h3 class="talent-subtitle">Panes y postres</h3>
+      <div class="talent-product-grid">
+        <article class="talent-product">
+          <img src="img/pan-artesanal.jpg" alt="Pan artesanal de Acobamba" loading="lazy" onerror="this.src='img/experiencia3.jpg'">
+          <h3>Pan artesanal</h3>
+          <p>Pan horneado por panaderías tradicionales de la comunidad.</p>
+        </article>
+        <article class="talent-product">
+          <img src="img/roscas-acobamba.jpg" alt="Roscas tradicionales de Acobamba" loading="lazy" onerror="this.src='img/experiencia3.jpg'">
+          <h3>Roscas</h3>
+          <p>Pan dulce tradicional elaborado para reuniones y celebraciones.</p>
+        </article>
+        <article class="talent-product">
+          <img src="img/postres-acobamba.jpg" alt="Postres tradicionales de Acobamba" loading="lazy" onerror="this.src='img/portada.jpg'">
+          <h3>Postres tradicionales</h3>
+          <p>Dulces caseros preparados con recetas y productos de la localidad.</p>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <p>&copy; 2026 Acobamba Creativa y Turística. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var storageKey = "acobamba-tourism-admin-content-v1";
+      var defaults = {
+        places: [
+          {
+            name: "Tumbas Preincas de Allpas",
+            altitude: 3450,
+            minutes: 30,
+            description: "Impresionantes nichos funerarios de origen preincaico tallados directamente en enormes paredes rocosas de piedra vertical, testimonio de la compleja ingeniería y cosmovisión ancestral de la región."
+          },
+          {
+            name: "Killamachay",
+            altitude: 3580,
+            minutes: 20,
+            description: "Misteriosa formación rocosa y gruta ancestral vinculada a rituales lunares y de fertilidad de los antiguos pobladores prehispánicos de la región."
+          },
+          {
+            name: "Mirador Turístico de Qaparina",
+            altitude: 3720,
+            minutes: 20,
+            description: "Punto panorámico extraordinario acondicionado con escalinatas de piedra y chozas típicas, desde donde se contempla todo el valle andino y formaciones geográficas únicas."
+          }
+        ],
+        prices: [40, 55, 30, 45, 10, 10]
+      };
+      var state = copyDefaults();
+      var adminPassword = "123456789";
+      var isAuthenticated = false;
+      var modeToggle = document.getElementById("mode-toggle");
+      var adminPanel = document.getElementById("admin-panel");
+      var adminLogin = document.getElementById("admin-login");
+      var adminLoginForm = document.getElementById("admin-login-form");
+      var passwordInput = document.getElementById("admin-password");
+      var loginStatus = document.getElementById("login-status");
+      var adminEditor = document.getElementById("admin-editor");
+      var adminForm = document.getElementById("admin-form");
+      var editors = document.getElementById("admin-editors");
+      var status = document.getElementById("admin-status");
+
+      function copyDefaults() {
+        return {
+          places: defaults.places.map(function (place) {
+            return {
+              name: place.name,
+              altitude: place.altitude,
+              minutes: place.minutes,
+              description: place.description
+            };
+          }),
+          prices: defaults.prices.slice()
+        };
+      }
+
+      function validState(value) {
+        return value &&
+          Array.isArray(value.places) &&
+          value.places.length === defaults.places.length &&
+          value.places.every(function (place) {
+            return place &&
+              typeof place.name === "string" && place.name.trim() &&
+              typeof place.description === "string" && place.description.trim() &&
+              Number.isFinite(place.altitude) && place.altitude >= 0 &&
+              Number.isFinite(place.minutes) && place.minutes > 0;
+          }) &&
+          Array.isArray(value.prices) &&
+          value.prices.length === defaults.prices.length &&
+          value.prices.every(function (price) { return Number.isFinite(price) && price >= 0; }) &&
+          value.prices.reduce(function (sum, price) { return sum + price; }, 0) <= 200;
+      }
+
+      function showStatus(message, isError) {
+        status.textContent = message;
+        status.classList.toggle("error", Boolean(isError));
+      }
+
+      function loadState() {
+        try {
+          var saved = localStorage.getItem(storageKey);
+          if (!saved) return "";
+          var parsed = JSON.parse(saved);
+          if (!validState(parsed)) throw new Error("Los datos guardados no tienen un formato válido.");
+          state = parsed;
+          return "";
+        } catch (error) {
+          state = copyDefaults();
+          return "No se pudieron cargar los cambios guardados; se muestran los valores iniciales.";
+        }
+      }
+
+      function addField(container, labelText, name, value, type, wide, min) {
+        var label = document.createElement("label");
+        label.className = "admin-field" + (wide ? " wide" : "");
+        label.appendChild(document.createTextNode(labelText));
+
+        var input = document.createElement(type === "textarea" ? "textarea" : "input");
+        input.name = name;
+        if (type !== "textarea") {
+          input.type = type;
+          if (type === "number") {
+            input.min = String(min || 0);
+            if (name.indexOf("price-") === 0) input.max = "200";
+            input.step = "1";
+            input.required = true;
+          }
+        }
+        input.value = String(value);
+        label.appendChild(input);
+        container.appendChild(label);
+      }
+
+      function renderEditors() {
+        editors.replaceChildren();
+
+        state.places.forEach(function (place, index) {
+          var fieldset = document.createElement("fieldset");
+          fieldset.className = "admin-fieldset";
+          var legend = document.createElement("legend");
+          legend.textContent = "Destino " + (index + 1);
+          fieldset.appendChild(legend);
+          var fields = document.createElement("div");
+          fields.className = "admin-fields";
+          addField(fields, "Nombre", "place-name-" + index, place.name, "text", false);
+          addField(fields, "Altitud (m s. n. m.)", "place-altitude-" + index, place.altitude, "number", false, 0);
+          addField(fields, "Tiempo de llegada (minutos)", "place-minutes-" + index, place.minutes, "number", false, 1);
+          addField(fields, "Descripción", "place-description-" + index, place.description, "textarea", true);
+          fieldset.appendChild(fields);
+          editors.appendChild(fieldset);
+        });
+
+        var budget = document.createElement("fieldset");
+        budget.className = "admin-fieldset";
+        var budgetLegend = document.createElement("legend");
+        budgetLegend.textContent = "Precios referenciales por persona / día (total máximo: S/ 200)";
+        budget.appendChild(budgetLegend);
+        var budgetFields = document.createElement("div");
+        budgetFields.className = "admin-fields";
+        var budgetLabels = [
+          "Guía turístico (S/)",
+          "Hospedaje sencillo (S/)",
+          "Movilidad local (S/)",
+          "Restaurantes y comidas (S/)",
+          "Kit básico (S/)",
+          "Entradas y gastos pequeños (S/)"
+        ];
+        state.prices.forEach(function (price, index) {
+          addField(budgetFields, budgetLabels[index], "price-" + index, price, "number", false, 0);
+        });
+        budget.appendChild(budgetFields);
+        editors.appendChild(budget);
+      }
+
+      function renderPage() {
+        document.querySelectorAll("[data-place]").forEach(function (card) {
+          var place = state.places[Number(card.dataset.place)];
+          if (!place) return;
+          card.querySelector("[data-place-altitude]").textContent =
+            "⛰️ Altitud: " + place.altitude.toLocaleString("es-PE") + " m s. n. m.";
+          card.querySelector("[data-place-time]").textContent =
+            "🕒 Tiempo de llegada: " + place.minutes + " minutos";
+          card.querySelector("[data-place-name]").textContent = place.name;
+          card.querySelector("[data-place-description]").textContent = place.description;
+          var image = card.closest(".card").querySelector("img");
+          image.alt = place.name;
+        });
+
+        document.querySelectorAll("[data-feature-altitude]").forEach(function (item) {
+          var place = state.places[Number(item.dataset.featureAltitude)];
+          if (place) item.textContent = place.altitude.toLocaleString("es-PE") + " m";
+        });
+
+        var total = state.prices.reduce(function (sum, price) { return sum + price; }, 0);
+        document.querySelectorAll("[data-budget-index]").forEach(function (item) {
+          item.textContent = "S/ " + state.prices[Number(item.dataset.budgetIndex)];
+        });
+        document.getElementById("budget-total").textContent = "S/ " + total;
+      }
+
+      function closeAdminAccess() {
+        adminPanel.hidden = true;
+        adminLogin.hidden = false;
+        adminEditor.hidden = true;
+        isAuthenticated = false;
+        passwordInput.value = "";
+        loginStatus.textContent = "";
+        modeToggle.setAttribute("aria-pressed", "false");
+        modeToggle.textContent = "Entrar como administrador";
+      }
+
+      modeToggle.addEventListener("click", function () {
+        if (!adminPanel.hidden) {
+          closeAdminAccess();
+          return;
+        }
+        adminPanel.hidden = false;
+        adminLogin.hidden = false;
+        adminEditor.hidden = true;
+        loginStatus.textContent = "";
+        modeToggle.textContent = "Cancelar acceso";
+        adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        passwordInput.focus();
+      });
+
+      adminLoginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (passwordInput.value !== adminPassword) {
+          loginStatus.textContent = "La contraseña no es correcta. Inténtalo otra vez.";
+          passwordInput.select();
+          return;
+        }
+        isAuthenticated = true;
+        adminLogin.hidden = true;
+        adminEditor.hidden = false;
+        modeToggle.setAttribute("aria-pressed", "true");
+        modeToggle.textContent = "Volver al modo usuario";
+        passwordInput.value = "";
+        renderEditors();
+        if (initialMessage) showStatus(initialMessage, true);
+        adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      adminForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var next = { places: [], prices: [] };
+
+        state.places.forEach(function (_, index) {
+          var name = adminForm.elements["place-name-" + index].value.trim();
+          var description = adminForm.elements["place-description-" + index].value.trim();
+          var altitude = Number(adminForm.elements["place-altitude-" + index].value);
+          var minutes = Number(adminForm.elements["place-minutes-" + index].value);
+          if (!name || !description || !Number.isFinite(altitude) || altitude < 0 ||
+              !Number.isFinite(minutes) || minutes < 1) {
+            next.invalid = true;
+          }
+          next.places.push({ name: name, description: description, altitude: altitude, minutes: minutes });
+        });
+
+        state.prices.forEach(function (_, index) {
+          var price = Number(adminForm.elements["price-" + index].value);
+          if (!Number.isFinite(price) || price < 0) next.invalid = true;
+          next.prices.push(price);
+        });
+
+        var total = next.prices.reduce(function (sum, price) { return sum + price; }, 0);
+        if (next.invalid) {
+          showStatus("Revisa los campos: completa los datos y usa valores numéricos válidos.", true);
+          return;
+        }
+        if (total > 200) {
+          showStatus("El presupuesto total es S/ " + total + ". Ajusta los precios para no superar S/ 200 al día.", true);
+          return;
+        }
+        delete next.invalid;
+
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(next));
+          state = next;
+          renderPage();
+          renderEditors();
+          showStatus("Cambios guardados en este navegador. Total diario: S/ " + total + ".", false);
+        } catch (error) {
+          showStatus("No se pudieron guardar los cambios en este navegador. Revisa el almacenamiento disponible.", true);
+        }
+      });
+
+      document.getElementById("admin-reset").addEventListener("click", function () {
+        try {
+          localStorage.removeItem(storageKey);
+          state = copyDefaults();
+          renderPage();
+          renderEditors();
+          showStatus("Se restauraron los destinos y precios iniciales.", false);
+        } catch (error) {
+          showStatus("No se pudieron restaurar los valores iniciales en este navegador.", true);
+        }
+      });
+
+      document.querySelectorAll(".dance-book").forEach(function (book) {
+        var pages = Array.prototype.slice.call(book.querySelectorAll(".dance-pages li"));
+        var previous = book.querySelector(".dance-prev");
+        var next = book.querySelector(".dance-next");
+        var counter = book.querySelector(".dance-page-count");
+        var current = 0;
+
+        function showDancePage(index) {
+          current = Math.max(0, Math.min(pages.length - 1, index));
+          pages.forEach(function (page, pageIndex) {
+            page.classList.toggle("active", pageIndex === current);
+            page.classList.toggle("previous", pageIndex < current);
+          });
+          counter.textContent = (current + 1) + " / " + pages.length;
+          previous.disabled = current === 0;
+          next.disabled = current === pages.length - 1;
+        }
+
+        previous.addEventListener("click", function () {
+          showDancePage(current - 1);
+        });
+        next.addEventListener("click", function () {
+          showDancePage(current + 1);
+        });
+        showDancePage(0);
+      });
+
+      var talentModal = document.getElementById("talent-modal");
+      document.querySelectorAll("[data-open-talent]").forEach(function (trigger) {
+        trigger.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (talentModal.open) return;
+          if (typeof talentModal.showModal === "function") {
+            talentModal.showModal();
+          } else {
+            talentModal.setAttribute("open", "");
+          }
+        });
+        if (trigger.classList.contains("talent-card")) {
+          trigger.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              trigger.click();
+            }
+          });
+        }
+      });
+      talentModal.querySelector(".talent-modal-close").addEventListener("click", function () {
+        talentModal.close();
+      });
+      talentModal.addEventListener("click", function (event) {
+        if (event.target === talentModal) talentModal.close();
+      });
+
+      function setupInfoModal(triggerSelector, cardSelector, modalId) {
+        var modal = document.getElementById(modalId);
+        document.querySelectorAll(triggerSelector).forEach(function (trigger) {
+          trigger.addEventListener("click", function (event) {
+            event.preventDefault();
+            if (modal.open) return;
+            if (typeof modal.showModal === "function") {
+              modal.showModal();
+            } else {
+              modal.setAttribute("open", "");
+            }
+          });
+          if (trigger.matches(cardSelector)) {
+            trigger.addEventListener("keydown", function (event) {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                trigger.click();
+              }
+            });
+          }
+        });
+        var closeButton = modal.querySelector(".talent-modal-close");
+        closeButton.addEventListener("click", function () {
+          modal.close();
+        });
+        modal.addEventListener("click", function (event) {
+          if (event.target === modal) modal.close();
+        });
+      }
+
+      setupInfoModal("[data-open-murals]", ".info-card", "murals-modal");
+      setupInfoModal("[data-open-hydraulic]", ".info-card", "hydraulic-modal");
+
+      var danceModal = document.getElementById("dance-modal");
+      document.querySelectorAll("[data-open-dances]").forEach(function (trigger) {
+        trigger.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (danceModal.open) return;
+          if (typeof danceModal.showModal === "function") {
+            danceModal.showModal();
+          } else {
+            danceModal.setAttribute("open", "");
+          }
+        });
+        if (trigger.classList.contains("dance-card")) {
+          trigger.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              trigger.click();
+            }
+          });
+        }
+      });
+      danceModal.querySelector(".talent-modal-close").addEventListener("click", function () {
+        danceModal.close();
+      });
+      danceModal.addEventListener("click", function (event) {
+        if (event.target === danceModal) danceModal.close();
+      });
+
+      var initialMessage = loadState();
+      renderPage();
+      if (initialMessage) showStatus(initialMessage, true);
+    })();
+  </script>
+</body>
+</html>

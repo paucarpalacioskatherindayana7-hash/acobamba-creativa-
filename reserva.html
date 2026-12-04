@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva tu visita | Acobamba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crema: #F5EFE6;
+      --crema-claro: #FAF7F2;
+      --verde: #2C4A3E;
+      --verde-oscuro: #1D332A;
+      --verde-suave: #E3ECE8;
+      --terracota: #C86D51;
+      --terracota-hover: #B35A3E;
+      --texto: #2B2B2B;
+      --texto-suave: #5A5A5A;
+      --blanco: #FFFFFF;
+      --borde: rgba(44, 74, 62, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--texto);
+      background:
+        linear-gradient(rgba(29, 51, 42, 0.72), rgba(29, 51, 42, 0.72)),
+        url("img/portada.jpg") center/cover fixed;
+    }
+    .reservation-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 5%;
+    }
+    .reservation-card {
+      width: min(920px, 100%);
+      background: rgba(250, 247, 242, 0.97);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(12, 24, 18, 0.28);
+      overflow: hidden;
+    }
+    .reservation-header {
+      padding: 1.8rem 2.2rem;
+      background: var(--verde);
+      color: var(--blanco);
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 0.7rem;
+      color: #F2CBBE;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .reservation-header h1 {
+      margin: 0 0 0.35rem;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+    .reservation-header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .reservation-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding: 1.2rem 2.2rem 0;
+    }
+    .reservation-gallery figure {
+      position: relative;
+      min-width: 0;
+      height: 150px;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--verde-suave);
+    }
+    .reservation-gallery img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .reservation-gallery figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 1.5rem 0.8rem 0.6rem;
+      background: linear-gradient(transparent, rgba(20, 35, 28, 0.82));
+      color: var(--blanco);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .reservation-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem 1.3rem;
+      padding: 2rem 2.2rem;
+    }
+    .form-field {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      color: var(--verde);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      background: var(--blanco);
+      padding: 0.82rem 0.95rem;
+      color: var(--texto);
+      font: inherit;
+      outline: none;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--terracota);
+      box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.12);
+    }
+    .form-field textarea { min-height: 100px; resize: vertical; }
+    .reservation-summary {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background: var(--verde-suave);
+      color: var(--verde);
+      font-weight: 700;
+    }
+    .reservation-summary strong { font-size: 1.35rem; }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.8rem;
+      margin-top: 0.3rem;
+    }
+    .privacy-note {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: 0.85rem;
+    }
+    .confirmation-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    .btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--verde);
+      border: 1px solid var(--verde);
+    }
+    .btn-primary {
+      background: var(--terracota);
+      color: var(--blanco);
+    }
+    .btn-primary:hover { background: var(--terracota-hover); }
+    .confirmation {
+      display: none;
+      margin: 2rem;
+      padding: 2rem;
+      border-radius: 20px;
+      background: var(--verde-suave);
+      text-align: center;
+      color: var(--verde);
+    }
+    .confirmation.show { display: block; }
+    .confirmation h2 {
+      margin-top: 0;
+      font-family: "Playfair Display", serif;
+    }
+    @media (max-width: 700px) {
+      .reservation-page { padding: 1rem; align-items: start; }
+      .reservation-header, .reservation-form { padding: 1.4rem; }
+      .reservation-gallery { gap: 0.5rem; padding: 1rem 1.4rem 0; }
+      .reservation-gallery figure { height: 110px; }
+      .reservation-gallery figcaption { padding: 1.2rem 0.45rem 0.45rem; font-size: 0.7rem; }
+      .reservation-form { grid-template-columns: 1fr; }
+      .form-field.full,
+      .reservation-summary,
+      .form-actions,
+      .privacy-note { grid-column: 1; }
+      .form-actions,
+      .confirmation-actions { flex-direction: column-reverse; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="reservation-page">
+    <div class="reservation-card">
+      <header class="reservation-header">
+        <a class="back-link" href="index.html#destinos">&larr; Volver al presupuesto</a>
+        <h1>Reserva tu visita</h1>
+        <p>Completa tus datos personales para solicitar una reserva.</p>
+      </header>
+
+      <section class="reservation-gallery" aria-label="Lugares turísticos de Acobamba">
+        <figure>
+          <img src="img/turismo2.jpg" alt="Tumbas Preincas de Allpas" loading="lazy" decoding="async">
+          <figcaption>Allpas</figcaption>
+        </figure>
+        <figure>
+          <img src="img/turismo3.jpg" alt="Paisaje de Killamachay" loading="lazy" decoding="async">
+          <figcaption>Killamachay</figcaption>
+        </figure>
+        <figure>
+          <img src="img/turismo4.jpg" alt="Mirador Turístico de Qaparina" loading="lazy" decoding="async">
+          <figcaption>Mirador Qaparina</figcaption>
+        </figure>
+      </section>
+
+      <form class="reservation-form" id="reservation-form">
+        <div class="form-field">
+          <label for="nombres">Nombres</label>
+          <input id="nombres" name="nombres" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="form-field">
+          <label for="apellidos">Apellidos</label>
+          <input id="apellidos" name="apellidos" type="text" autocomplete="family-name" required>
+        </div>
+        <div class="form-field">
+          <label for="dni">DNI / Documento de identidad</label>
+          <input id="dni" name="dni" type="text" inputmode="numeric" pattern="[0-9]{8}" minlength="8" autocomplete="off" required>
+        </div>
+        <div class="form-field">
+          <label for="celular">Celular</label>
+          <input id="celular" name="celular" type="tel" autocomplete="tel" minlength="7" maxlength="15" required>
+        </div>
+        <div class="form-field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="fecha">Fecha de visita</label>
+          <input id="fecha" name="fecha" type="date" required>
+        </div>
+        <div class="form-field">
+          <label for="personas">Cantidad de personas</label>
+          <select id="personas" name="personas" required>
+            <option value="1" selected>1 persona</option>
+            <option value="2">2 personas</option>
+            <option value="3">3 personas</option>
+            <option value="4">4 personas</option>
+            <option value="5">5 personas</option>
+            <option value="6">6 personas</option>
+            <option value="7">7 personas</option>
+            <option value="8">8 personas</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="comentarios">Comentarios o necesidades especiales</label>
+          <textarea id="comentarios" name="comentarios" placeholder="Ej. Persona con movilidad reducida, preferencias alimentarias..."></textarea>
+        </div>
+        <div class="reservation-summary">
+          <span>Total estimado para el grupo</span>
+          <strong id="reservation-total">S/ 190</strong>
+        </div>
+        <div class="form-actions">
+          <a class="btn btn-secondary" href="index.html#destinos">Cancelar</a>
+          <button class="btn btn-primary" type="submit">Continuar por WhatsApp</button>
+        </div>
+        <p class="privacy-note">Al continuar, se abrirá WhatsApp con los datos de tu solicitud para que puedas revisarlos y enviarlos.</p>
+      </form>
+
+      <div class="confirmation" id="confirmation" role="status" aria-live="polite">
+        <h2>Tu solicitud está lista</h2>
+        <p id="confirmation-message"></p>
+        <div class="confirmation-actions">
+          <button class="btn btn-secondary" id="edit-reservation" type="button">Editar mis datos</button>
+          <a class="btn btn-primary" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp y enviar</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var form = document.getElementById("reservation-form");
+      var confirmation = document.getElementById("confirmation");
+      var confirmationMessage = document.getElementById("confirmation-message");
+      var whatsappLink = document.getElementById("whatsapp-link");
+      var editReservation = document.getElementById("edit-reservation");
+      var totalElement = document.getElementById("reservation-total");
+      var peopleInput = document.getElementById("personas");
+      var dniInput = document.getElementById("dni");
+      var pricePerPerson = 190;
+      var dateInput = document.getElementById("fecha");
+      var today = new Date();
+      var localToday = new Date(today.getTime() - (today.getTimezoneOffset() * 60000));
+      dateInput.min = localToday.toISOString().split("T")[0];
+
+      try {
+        var saved = JSON.parse(localStorage.getItem("acobamba-tourism-admin-content-v1"));
+        if (saved && Array.isArray(saved.prices)) {
+          pricePerPerson = saved.prices.reduce(function (sum, price) {
+            return sum + (Number(price) || 0);
+          }, 0);
+        }
+      } catch (error) {
+        pricePerPerson = 190;
+      }
+
+      function updateEstimatedTotal() {
+        var people = Number(peopleInput.value) || 1;
+        totalElement.textContent = "S/ " + (pricePerPerson * people);
+      }
+
+      peopleInput.addEventListener("change", updateEstimatedTotal);
+      updateEstimatedTotal();
+
+      dniInput.addEventListener("input", function () {
+        dniInput.value = dniInput.value.replace(/[^0-9]/g, "").slice(0, 8);
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var data = new FormData(form);
+        var nombres = data.get("nombres").trim();
+        var apellidos = data.get("apellidos").trim();
+        var personas = Number(data.get("personas"));
+        var estimatedTotal = pricePerPerson * personas;
+        var comments = data.get("comentarios").trim() || "Ninguno";
+        var message = [
+          "*Solicitud de reserva - Acobamba*",
+          "",
+          "*Nombres:* " + nombres,
+          "*Apellidos:* " + apellidos,
+          "*DNI / Documento:* " + data.get("dni").trim(),
+          "*Celular:* " + data.get("celular").trim(),
+          "*Correo:* " + data.get("email").trim(),
+          "*Fecha de visita:* " + data.get("fecha"),
+          "*Cantidad de personas:* " + personas,
+          "*Presupuesto estimado:* S/ " + estimatedTotal,
+          "*Comentarios:* " + comments
+        ].join("\n");
+
+        form.style.display = "none";
+        confirmation.classList.add("show");
+        confirmationMessage.textContent =
+          "Revisa el mensaje que se abrirá en WhatsApp y presiona Enviar para que llegue al número de reservas. " +
+          "La solicitud aún no se ha enviado.";
+        whatsappLink.href = "https://wa.me/51965704325?text=" + encodeURIComponent(message);
+      });
+
+      editReservation.addEventListener("click", function () {
+        confirmation.classList.remove("show");
+        form.style.display = "";
+      });
+    }());
+  </script>
+</body>
+</html>
